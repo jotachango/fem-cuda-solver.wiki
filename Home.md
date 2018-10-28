@@ -1,8 +1,8 @@
 ## Acoustic Vibration of a Fluid in a Three-Dimensional Cavity: Finite Element Method Simulation using CUDA and MATLAB
 
-This paper describes an implementation of a FEM acoustic application on a GPU using C/C++ and CUDA libraries.
-
 [![Article](https://img.shields.io/badge/link-article-blue.svg)](https://www.google.com) 
+
+This paper describes an implementation of a FEM acoustic model on a GPU using C/C++ CUDA libraries and MATLAB.
 
 ## Introduction
 
