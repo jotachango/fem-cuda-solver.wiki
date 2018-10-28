@@ -18,7 +18,7 @@ The CUDA and MATLAB implementations execute the following procedure:
 3) For CUDA,` Divide an conquer (cusolverDn<t>sygvd()) and (cusolverDn<t>sygvj())` method are applied to solve the global matrices of the model (Jacobi method with tolerance value: 1e−3 and the maximum number of sweeps: 15).
 4) For MATLAB (CPU), `eig() function` is used (`QR method`) to solve the global matrices.
   
-## Performance Test
+## Performance Test: NVIDIA TESLA Titan X
 The rectangular cavity is divided into regular elements, thus the number of nodes corresponds to the number of divisions in any side plus one raised to the cube. For example: if the `number of divisions is 3` the global matrices are of size `n×n` where `n = (number of divisions +1)3 = 43 = 64 (grid size of 4×4×4)`.<br>
 
 Tests were performed with different values of n in ascending order: 64, 512, 1728, 4096 and 8000. Computation time was measured five times for each test (an individual test was performed for each method in single and double precision). Results are shown bellow:
