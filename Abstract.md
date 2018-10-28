@@ -4,20 +4,7 @@ This paper describes an implementation of a FEM acoustic application on a GPU us
 
 [![Article](https://img.shields.io/badge/link-article-blue.svg)](https://www.google.com) 
 
-## Introduction
 
-The acoustic FEM model is implemented in C++, in single and double precision, using CUDA libraries running on a GPU. In order to compare the performance of the GPU implementation, the model has also been implemented in MATLAB.
-
-### FEM Model
-The acoustic model is a rectangular rigid-walled cavity with dimensions `Lx × Ly × Lz = 0.414m × 0.314m × 0.360m` filled with air, for which `ρ0 = 1.21kg m−3` and the speed of sound `c = 342ms−1`.
-
-### Simulation Procedure
-The CUDA and MATLAB implementations execute the following procedure:
-1) Inertia and stiffness matrices are created based on the cavity features. These matrices give the behavior of a single acoustic element.
-2) According to the number of the chosen elements, the global matrix assembly process is computed using inertia and stiffness matrices for each element.
-3) For CUDA,` Divide an conquer (cusolverDn<t>sygvd()) and (cusolverDn<t>sygvj())` method are applied to solve the global matrices of the model (Jacobi method with tolerance value: 1e−3 and the maximum number of sweeps: 15).
-4) For MATLAB (CPU), `eig() function` is used (`QR method`) to solve the global matrices.
-  
 ## Performance Test: NVIDIA TESLA Titan X
 The rectangular cavity is divided into regular elements, thus the number of nodes corresponds to the number of divisions in any side plus one raised to the cube. For example: if the `number of divisions is 3` the global matrices are of size `n×n` where `n = (number of divisions +1)3 = 43 = 64 (grid size of 4×4×4)`.<br>
 
